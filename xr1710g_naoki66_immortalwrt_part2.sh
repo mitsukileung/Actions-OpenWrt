@@ -119,8 +119,8 @@ rm -rf feeds/packages/net/sing-box
 rm -rf feeds/luci/applications/luci-app-homeproxy
 git clone https://github.com/VIKINGYFY/packages.git package/vikingyfy
 
-sed -i 's/alpha.15/alpha.16/g' package/vikingyfy/sing-box/Makefile
-sed -i 's/c48d10835b222d61ff45e0d857b6b811c390682d2a2f88850cdafaffb75ef04f/29c8a919ce85529ae8ee9e3d89faa9b9d6d4d7d1a0216fc4f754c48050c6fa8a/g' package/vikingyfy/sing-box/Makefile
+#sed -i 's/alpha.15/alpha.16/g' package/vikingyfy/sing-box/Makefile
+#sed -i 's/c48d10835b222d61ff45e0d857b6b811c390682d2a2f88850cdafaffb75ef04f/29c8a919ce85529ae8ee9e3d89faa9b9d6d4d7d1a0216fc4f754c48050c6fa8a/g' package/vikingyfy/sing-box/Makefile
 
 # 重新添加 luci-app-openclash
 rm -rf feeds/luci/applications/luci-app-openclash
