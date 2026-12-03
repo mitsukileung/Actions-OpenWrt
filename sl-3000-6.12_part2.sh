@@ -56,8 +56,11 @@ git clone https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community.git pa
 
 git clone https://github.com/gdy666/luci-app-lucky.git package/lucky
 
-rm -rf package/vikingyfy/miniupnpd
-rm -rf package/vikingyfy/luci-app-upnp
+#rm -rf package/vikingyfy/miniupnpd
+#rm -rf package/vikingyfy/luci-app-upnp
+
+rm -rf feeds/luci/applications/luci-app-acme
+rm -rf feeds/packages/net/miniupnpd
 
 #修正连接数（by ベ七秒鱼ベ）
 #sed -i '/customized in this file/a net.netfilter.nf_conntrack_max=65535' package/base-files/files/etc/sysctl.conf
