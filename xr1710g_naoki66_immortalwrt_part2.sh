@@ -139,6 +139,7 @@ wnflb99.com\
 555zxdy.cc\
 666ys.net\
 91zxdy.com\
+1737k.com\
 chinadsl.net\
 ' package/passwall-luci/luci-app-passwall/root/usr/share/passwall/rules/direct_host
 
