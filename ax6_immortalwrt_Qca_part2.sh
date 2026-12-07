@@ -69,7 +69,6 @@ rm -rf feeds/luci/applications/luci-app-passwall
 git clone https://github.com/Openwrt-Passwall/openwrt-passwall package/passwall-luci
 sed -i '1i 52pojie.cn\
 right.com.cn\
-chinadsl.net\
 wnflb99.com\
 5150586.xyz\
 2222dy.com\
@@ -77,6 +76,7 @@ wnflb99.com\
 555zxdy.cc\
 666ys.net\
 91zxdy.com\
+1737k.com\
 chinadsl.net\
 ' package/passwall-luci/luci-app-passwall/root/usr/share/passwall/rules/direct_host
 
