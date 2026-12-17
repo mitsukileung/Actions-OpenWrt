@@ -54,7 +54,14 @@ wget -O package/geoview/Makefile https://raw.githubusercontent.com/xiaorouji/ope
 #git clone https://github.com/asvow/luci-app-tailscale.git package/luci-app-tailscale
 git clone https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community.git package/luci-app-tailscale-community
 
-git clone https://github.com/gdy666/luci-app-lucky.git package/lucky
+#git clone https://github.com/gdy666/luci-app-lucky.git package/lucky
+#git init package/lucky
+#cd package/lucky
+#git remote add origin https://github.com/gdy666/luci-app-lucky.git
+#git fetch --depth 1 origin b07f65c28bb5fa3da1fea4b8af5ce24a1488e79a
+#git checkout FETCH_HEAD
+#cd -
+git clone https://github.com/levi882/luci-app-lucky.git package/lucky
 
 #rm -rf package/vikingyfy/miniupnpd
 #rm -rf package/vikingyfy/luci-app-upnp
