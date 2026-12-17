@@ -53,6 +53,8 @@ git clone https://github.com/destan19/OpenAppFilter.git package/OpenAppFilter
 
 rm -rf package/lucky
 git clone https://github.com/gdy666/luci-app-lucky.git package/lucky
+wget -O package/lucky/lucky/files/lucky.init https://raw.githubusercontent.com/mitsukileung/Actions-OpenWrt/refs/heads/main/mi_patch/lucky.init
+chmod 755 package/lucky/lucky/files/lucky.init
 
 # 添加 luci-theme-glass 主题
 git clone https://github.com/rchen14b/luci-theme-glass.git package/luci-theme-glass
