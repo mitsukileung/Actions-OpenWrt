@@ -55,8 +55,9 @@ wget -O package/geoview/Makefile https://raw.githubusercontent.com/xiaorouji/ope
 git clone https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community.git package/luci-app-tailscale-community
 
 git clone https://github.com/gdy666/luci-app-lucky.git package/lucky
-wget -O package/lucky/files/lucky.init https://raw.githubusercontent.com/mitsukileung/Actions-OpenWrt/refs/heads/main/mi_patch/lucky.init
-chmod 755 package/lucky/files/lucky.init
+wget -O package/lucky/lucky/files/lucky.init https://raw.githubusercontent.com/mitsukileung/Actions-OpenWrt/refs/heads/main/mi_patch/lucky.init
+chmod 755 package/lucky/lucky/files/lucky.init
+
 #git init package/lucky
 #cd package/lucky
 #git remote add origin https://github.com/gdy666/luci-app-lucky.git
