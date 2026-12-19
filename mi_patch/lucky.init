@@ -27,6 +27,8 @@ validate_config_dir() {
 
 fix_config_perms() {
 	local dir="$1" f
+	# 顺便修正 UCI 配置文件本身的权限，防止固件预设的 644 权限触发前端校验失败
+	[ -f /etc/config/lucky ] && [ ! -L /etc/config/lucky ] && chmod 600 /etc/config/lucky 2>/dev/null
 	[ -d "$dir" ] && [ ! -L "$dir" ] || return 0
 	chmod 700 "$dir" 2>/dev/null
 	for f in "$dir"/* "$dir"/.*; do
@@ -37,7 +39,7 @@ fix_config_perms() {
 
 start_instance() {
 	local section="$1"
-	local enabled config_dir logger_enabled marker usage
+	local enabled config_dir logger_enabled marker usage retry
 
 	config_get_bool enabled "$section" enabled 0
 	[ "$enabled" -eq 1 ] || return 0
@@ -46,7 +48,16 @@ start_instance() {
 	config_get_bool logger_enabled "$section" logger 1
 	validate_config_dir "$config_dir" || return 1
 	umask 077
+
+	# 等待存储挂载就绪，防止固件首次升级/复位启动时 OverlayFS 尚未完全挂载
+	retry=0
+	while [ ! -d "/etc/config" ] && [ "$retry" -lt 10 ]; do
+		sleep 1
+		retry=$((retry + 1))
+	done
+
 	mkdir -p "$config_dir" || return 1
+	# 启动前立即修正固件预置文件或恢复配置带入的权限
 	fix_config_perms "$config_dir"
 
 	if [ -L "$config_dir/admin.toml" ] || [ -L "$config_dir/lucky_base.lkcf" ]; then
@@ -72,6 +83,11 @@ start_instance() {
 	procd_set_param file /etc/config/lucky
 	procd_close_instance
 
+	# 前台同步等待 1 秒并立刻修正首次释放的配置文件权限，避免前端页面抢跑读取报错
+	sleep 1
+	[ ! -e "$STOP_MARKER" ] && fix_config_perms "$config_dir"
+
+	# 后台兜底再次校验（针对低性能设备初始化较慢的情况）
 	(
 		sleep 2
 		[ ! -e "$STOP_MARKER" ] && fix_config_perms "$config_dir"
