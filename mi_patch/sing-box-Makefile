@@ -5,13 +5,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=sing-box
-PKG_UPSTREAM_VERSION:=1.15.0-beta.6-reF1nd
-PKG_VERSION:=1.15.0_beta6
+PKG_UPSTREAM_VERSION:=1.15.0-beta.7-reF1nd
+PKG_VERSION:=1.15.0_beta7
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_UPSTREAM_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/reF1nd/sing-box/tar.gz/v$(PKG_UPSTREAM_VERSION)?
-PKG_HASH:=cb0964b8b225ff5fdd9c2e62f887fd13aad8e3b8ba4d2b5cfbd4c7870889fd4a
+PKG_HASH:=fbc5a2720ec9dcb5428c1aeff0aced344ac22c374bbe5d05fc4fd704cf9fbfc2
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_UPSTREAM_VERSION)
 
 PKG_LICENSE:=GPL-3.0-or-later
